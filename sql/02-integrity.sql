@@ -1,4 +1,10 @@
-﻿SET ANSI_NULLS ON;
+﻿-- Turkish Super Lig database -- script 2 of 10: triggers and the subtype assertion procedure.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+SET ANSI_NULLS ON;
 GO
 SET QUOTED_IDENTIFIER ON;
 GO

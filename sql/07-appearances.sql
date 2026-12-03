@@ -1,4 +1,10 @@
-﻿-- Match lineups for the 306 fixtures of the 2025-2026 season.
+﻿-- Turkish Super Lig database -- script 7 of 10: match lineups.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+-- Match lineups for the 306 fixtures of the 2025-2026 season.
 -- Starters and substitutes who entered the field; unused substitutes are not recorded.
 -- Player identity comes from the TFF match sheets; see the source links in 08-goals-cards.sql.
 SET NOCOUNT ON;

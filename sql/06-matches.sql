@@ -1,4 +1,10 @@
-﻿-- Load 2025-2026 match fixtures with sourced referee profiles.
+﻿-- Turkish Super Lig database -- script 6 of 10: the 306 fixtures of the season.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+-- Load 2025-2026 match fixtures with sourced referee profiles.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 

@@ -42,29 +42,55 @@ Four views answer the questions in the proposal:
 
 ## Setup
 
-Create an empty database and run the scripts in `sql/` in file-name order:
+The ten scripts in `sql/` are load stages, not one file per table: the schema in `01-schema.sql` creates all 18 tables, and the later scripts fill them. They must be run one after another in file-name order, because each depends on the rows the previous ones inserted.
+
+**In SQL Server Management Studio.** Open `sql/01-schema.sql`, press F5, then do the same for `02` through `10`. Nothing has to be prepared first: `01-schema.sql` creates the database `TurkishSuperLeague2526` if it does not exist, and every script starts with `USE TurkishSuperLeague2526`, so the database selected in the toolbar does not matter. The ten files may all be open at once, but they have to be executed in order; running them at the same time, or out of order, does not work.
+
+To load into a differently named database, change the name in the `CREATE DATABASE` line of `01-schema.sql` and in the `USE` line at the top of each script.
 
 | File | Loads |
 |---|---|
-| `01-schema.sql` | Tables, keys and check constraints |
-| `02-integrity.sql` | Triggers and the subtype assertion |
-| `03-reference-data.sql` | Season, clubs, colours and stadiums |
+| `01-schema.sql` | The 18 tables, their keys and check constraints |
+| `02-integrity.sql` | 10 triggers and the subtype assertion procedure |
+| `03-reference-data.sql` | Season, 18 clubs, club colours and stadiums |
 | `04-players.sql` | 617 player profiles and 608 contracts |
-| `05-staff.sql` | Coaches, coaching periods and referees |
+| `05-staff.sql` | 35 coaches, 42 coaching periods, 29 referees |
 | `06-matches.sql` | The 306 fixtures |
 | `07-appearances.sql` | The 9,434 lineup entries |
 | `08-goals-cards.sql` | 812 goals and 1,428 cards |
 | `09-substitutions.sql` | 2,702 substitutions |
 | `10-reports.sql` | The four report views |
 
-Then verify the load:
+Every data script checks its prerequisites and raises an error rather than loading out of sequence, so a mistake stops the load instead of producing partial data. A script that has already run refuses to run a second time, so the load cannot be duplicated by accident.
+
+**Checking the load.** After `10-reports.sql`, this returns no error and the counts below:
 
 ```sql
 EXEC dbo.assert_match_event_subtypes_complete;
+
+SELECT (SELECT COUNT(*) FROM dbo.[match])        AS matches,       -- 306
+       (SELECT COUNT(*) FROM dbo.match_event)    AS match_events,  -- 4942
+       (SELECT COUNT(*) FROM dbo.goal)           AS goals,         -- 812
+       (SELECT COUNT(*) FROM dbo.card)           AS cards,         -- 1428
+       (SELECT COUNT(*) FROM dbo.substitution)   AS substitutions, -- 2702
+       (SELECT COUNT(*) FROM dbo.appearance)     AS appearances;   -- 9434
+
 SELECT * FROM dbo.vw_league_table ORDER BY league_position;
+SELECT TOP 10 * FROM dbo.vw_top_scorers ORDER BY goals DESC, player_name;
+SELECT * FROM dbo.vw_cards_by_club ORDER BY club_name, colour;
+SELECT TOP 10 * FROM dbo.vw_player_club_history ORDER BY player_name;
 ```
 
-Every data script guards its prerequisites and fails rather than loading out of sequence, so a mistaken order stops instead of producing partial data. Base tables have no guaranteed row order, so use `ORDER BY` in queries.
+**Seeing a trigger reject bad data.** The statement below tries to record a goal for a player who is not in that match's lineup. It must fail with `An event participant must appear in the same match lineup.` and leave the database unchanged.
+
+```sql
+BEGIN TRANSACTION;
+INSERT INTO dbo.match_event (match_id, event_no, minute) VALUES (1, 999, 10);
+INSERT INTO dbo.event_player (match_id, event_no, player_id, [role]) VALUES (1, 999, 1, 'scorer_home');
+ROLLBACK TRANSACTION;
+```
+
+Base tables have no guaranteed row order, so use `ORDER BY` in queries.
 
 ## Validation
 

@@ -1,4 +1,10 @@
-﻿SET NOCOUNT ON;
+﻿-- Turkish Super Lig database -- script 3 of 10: season, clubs, club colours and stadiums.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+SET NOCOUNT ON;
 SET XACT_ABORT ON;
 GO
 

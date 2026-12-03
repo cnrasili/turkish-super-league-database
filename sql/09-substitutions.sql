@@ -1,4 +1,10 @@
-﻿-- Substitution events for the 306 fixtures of the 2025-2026 season.
+﻿-- Turkish Super Lig database -- script 9 of 10: substitution events.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+-- Substitution events for the 306 fixtures of the 2025-2026 season.
 -- Each row pairs the incoming and outgoing player of one substitution at its TFF minute.
 -- is_injury follows the cause recorded in the match reports listed below; TFF match sheets
 -- do not publish a cause.

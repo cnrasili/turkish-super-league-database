@@ -1,4 +1,16 @@
-﻿SET ANSI_NULLS ON;
+﻿-- Turkish Super Lig database -- script 1 of 10: tables, primary keys and check constraints.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- This script creates the database if it is missing; every script then selects it,
+-- so the database shown in the SSMS toolbar does not matter.
+-- To use another database name, change it here and in the USE line of each script.
+
+IF DB_ID(N'TurkishSuperLeague2526') IS NULL
+    CREATE DATABASE TurkishSuperLeague2526;
+GO
+
+USE TurkishSuperLeague2526;
+GO
+SET ANSI_NULLS ON;
 GO
 SET QUOTED_IDENTIFIER ON;
 GO

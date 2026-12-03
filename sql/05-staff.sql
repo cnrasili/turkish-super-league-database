@@ -1,4 +1,10 @@
-﻿-- Load source-backed 2025-2026 coaches, season coaching periods, and referees.
+﻿-- Turkish Super Lig database -- script 5 of 10: coaches, coaching periods and referees.
+-- Run the ten scripts in file-name order, 01 to 10, in SQL Server Management Studio.
+-- The scripts before it must have been run against the same database.
+
+USE TurkishSuperLeague2526;
+GO
+-- Load source-backed 2025-2026 coaches, season coaching periods, and referees.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
