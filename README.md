@@ -111,9 +111,10 @@ TFF is the primary source for seasons, clubs, fixtures, results, match sheets an
 
 Each script header carries the source links for the fixtures it covers. The per-script provenance notes and the injury-cause audit table are kept locally and excluded from version control.
 
-## Repository Layout
+## Layout
 
 - `sql/`: ten numbered scripts, from schema to report views
-- `DATA_NOTES.md`: local provenance and audit notes, excluded from version control
-- `documents/`: proposal and EER PDFs, excluded from version control
-- `review-assets/`: local page renders, excluded from version control
+- `230303012_ASILIOGLU_EER.pdf`: the EER diagram the schema was mapped from (submission package)
+- `230303012_ASILIOGLU.pdf`: the project report (submission package)
+
+Working notes kept during research are excluded from version control and are not part of the submission.
