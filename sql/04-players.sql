@@ -1,4 +1,4 @@
--- Player profiles and professional contracts for the 2025-2026 season.
+﻿-- Player profiles and professional contracts for the 2025-2026 season.
 -- First block: the 599 contracted roster players of the 18 clubs.
 -- Second block: 18 further players who appear on TFF match sheets, with contracts
 -- only where a season-overlapping professional contract is recorded.

@@ -1,4 +1,4 @@
--- Goal and card events for the 306 fixtures of the 2025-2026 season.
+﻿-- Goal and card events for the 306 fixtures of the 2025-2026 season.
 -- Minutes are elapsed integers, so stoppage time is added to the base minute (45+12 is 57).
 -- TFF goal codes: F foot, H header, K own goal, P penalty. Own goals carry the role of the
 -- club that benefits, so the league table credits them correctly.

@@ -1,4 +1,4 @@
--- Substitution events for the 306 fixtures of the 2025-2026 season.
+﻿-- Substitution events for the 306 fixtures of the 2025-2026 season.
 -- Each row pairs the incoming and outgoing player of one substitution at its TFF minute.
 -- is_injury follows the cause recorded in the match reports listed below; TFF match sheets
 -- do not publish a cause.

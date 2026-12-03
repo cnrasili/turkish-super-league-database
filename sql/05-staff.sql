@@ -1,4 +1,4 @@
--- Load source-backed 2025-2026 coaches, season coaching periods, and referees.
+﻿-- Load source-backed 2025-2026 coaches, season coaching periods, and referees.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 

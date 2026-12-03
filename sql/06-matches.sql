@@ -1,4 +1,4 @@
--- Load 2025-2026 match fixtures with sourced referee profiles.
+﻿-- Load 2025-2026 match fixtures with sourced referee profiles.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 

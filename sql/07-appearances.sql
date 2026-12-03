@@ -1,4 +1,4 @@
--- Match lineups for the 306 fixtures of the 2025-2026 season.
+﻿-- Match lineups for the 306 fixtures of the 2025-2026 season.
 -- Starters and substitutes who entered the field; unused substitutes are not recorded.
 -- Player identity comes from the TFF match sheets; see the source links in 08-goals-cards.sql.
 SET NOCOUNT ON;
